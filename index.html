@@ -1,0 +1,191 @@
+ <!DOCTYPE html>
+<html lang="pt-br">
+<head>
+  <link href="https://fonts.googleapis.com/css2?family=Poppins:wght@300;400;600&family=Pacifico&display=swap" rel="stylesheet">
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>Caah Sabores!</title>
+  <style>
+    body {
+      font-family: 'Poppins', sans-serif;
+      margin: 0;
+      background: #fff8f0;
+    }
+
+    header {
+      background: #693708;
+      color: white;
+      padding: 15px;
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      gap: 10px;
+      font-size: 26px;
+      font-weight: bold;
+      font-family: 'Pacifico', cursive;
+    }
+
+    header img {
+      width: 50px;
+      height: 50px;
+      border-radius: 50%;
+      object-fit: cover;
+    }
+
+    .container {
+      padding: 20px;
+      display: grid;
+      grid-template-columns: repeat(auto-fit, minmax(250px, 1fr));
+      gap: 20px;
+    }
+
+    .card {
+      background: white;
+      border-radius: 15px;
+      padding: 15px;
+      box-shadow: 0 4px 10px rgba(0,0,0,0.1);
+      text-align: center;
+    }
+
+    .card img {
+      width: 100%;
+      height: 150px;
+      object-fit: cover;
+      border-radius: 10px;
+    }
+
+    .card h3 {
+      margin: 10px 0;
+      font-weight: 600;
+    }
+
+    .price {
+      color: #693708;
+      font-size: 20px;
+      font-weight: bold;
+    }
+
+    button {
+      margin-top: 10px;
+      padding: 10px 15px;
+      border: none;
+      border-radius: 10px;
+      background: #693708;
+      color: white;
+      cursor: pointer;
+      font-weight: bold;
+    }
+
+    button:hover { background: #462305; }
+
+    .cart {
+      position: static;
+      margin: 20px;
+      background: white;
+      padding: 15px;
+      border-radius: 15px;
+      box-shadow: 0 4px 10px rgba(0,0,0,0.2);
+      width: auto;
+    }
+
+    .cart h3 { margin-top: 0; }
+
+    .total { font-weight: bold; margin-top: 10px; }
+
+    .checkout {
+      background: rgb(128, 36, 0);
+      margin-top: 10px;
+      width: 100%;
+    }
+  </style>
+</head>
+<body>
+<header>
+  Caah Sabores - Batatas recheadas
+</header>
+
+<div class="container">
+
+  <div class="card">
+    <h3>Bacon, Brócolis e Mussarela</h3>
+    <p>Batata recheada com bacon crocante, brócolis temperado e muito queijo mussarela derretido.</p>
+    <p class="price">R$ 19,90</p>
+    <button onclick="addToCart('Bacon, Brócolis e Mussarela', 19.90)">Adicionar</button>
+  </div>
+
+  <div class="card">
+    <h3>Carne Seca com Mussarela</h3>
+    <p>Deliciosa batata recheada com carne seca desfiada e coberta com queijo mussarela.</p>
+    <p class="price">R$ 22,90</p>
+    <button onclick="addToCart('Carne Seca com Mussarela', 22.90)">Adicionar</button>
+  </div>
+
+  <div class="card"> 
+    <h3>Strogonoff</h3>
+    <p>Batata recheada com strogonoff cremoso, acompanhada de batata palha.</p>
+    <p class="price">R$ 22,90</p>
+    <button onclick="addToCart('Strogonoff', 22.90)">Adicionar</button>
+  </div>
+
+</div>
+
+<div class="cart">
+  <div style="background:#fff3e6; padding:10px; border-radius:10px; margin-bottom:10px; font-size:14px;">
+  
+    🚚 Fazemos entregas! <br>
+    ⏰ Horário: 19h às 22h<br>
+    💵 Aceitamos Pix, Cartão e dinheiro!
+  </div>
+  <h3>📝 Seus dados</h3>
+  <input id="nome" placeholder="Seu nome" style="width:100%; margin-bottom:5px; padding:5px; border-radius:8px; border:1px solid #ccc;">
+  <input id="endereco" placeholder="Endereço" style="width:100%; margin-bottom:10px; padding:5px; border-radius:8px; border:1px solid #ccc;">
+
+  <h3>🛒 Carrinho</h3>
+  <ul id="cartItems"></ul>
+  <p class="total">Total: R$ <span id="total">0</span></p>
+  <button class="checkout" onclick="checkout()">Enviar no WhatsApp</button>
+</div>
+
+<script>
+  let total = 0;
+  let items = [];
+
+  function addToCart(item, price) {
+    const cart = document.getElementById("cartItems");
+    const li = document.createElement("li");
+    li.textContent = item + " - R$ " + price.toFixed(2);
+    cart.appendChild(li);
+
+    items.push({ nome: item, preco: price });
+    total += price;
+    document.getElementById("total").textContent = total.toFixed(2);
+  }
+
+  function checkout() {
+    if (items.length === 0) {
+      alert("Seu carrinho está vazio!");
+      return;
+    }
+
+    let mensagem = " *Novo Pedido - Caah Sabores*%0A%0A";
+
+    items.forEach(item => {
+      mensagem += `- ${item.nome} (R$ ${item.preco.toFixed(2)})%0A`;
+    });
+
+    mensagem += `%0A*Total:* R$ ${total.toFixed(2)}%0A`;
+    const nome = document.getElementById("nome").value;
+    const endereco = document.getElementById("endereco").value;
+
+    mensagem += `%0ANome: ${nome}%0AEndereço: ${endereco}`;
+
+    const numero = "5515988371469";
+
+    const url = `https://wa.me/${numero}?text=${mensagem}`;
+
+    window.open(url, '_blank');
+  }
+</script>
+
+</body>
+</html>
